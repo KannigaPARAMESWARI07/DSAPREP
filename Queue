@@ -1,0 +1,69 @@
+#include <iostream>
+#include "DoublyLinkedList.h"
+using namespace std;
+
+// Queue class using Doubly Linked List
+class Queue {
+private:
+    DoublyLinkedList dll;  // Use the doubly linked list
+
+public:
+    // Add element at rear
+    void enqueue(int value) {
+        dll.insertAtEnd(value);
+        cout << value << " enqueued into queue." << endl;
+    }
+
+    // Remove element from front
+    void dequeue() {
+        if (dll.isEmpty()) {
+            cout << "Queue is empty. Cannot dequeue." << endl;
+        } else {
+            int value = dll.deleteFromFront();
+            cout << value << " dequeued from queue." << endl;
+        }
+    }
+
+    // Display all elements
+    void displayQueue() {
+        dll.displayForward();
+    }
+
+    // Check if empty
+    bool isEmpty() {
+        return dll.isEmpty();
+    }
+};
+
+// Main function (interactive, no switch-case if you prefer)
+int main() {
+    Queue q;
+    int choice, value;
+
+    while (true) {
+        cout << "\nQueue Menu:\n";
+        cout << "1. Enqueue\n";
+        cout << "2. Dequeue\n";
+        cout << "3. Display\n";
+        cout << "4. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            cout << "Enter value: ";
+            cin >> value;
+            q.enqueue(value);
+        } else if (choice == 2) {
+            q.dequeue();
+        } else if (choice == 3) {
+            q.displayQueue();
+        } else if (choice == 4) {
+            cout << "Exiting..." << endl;
+            break;
+        } else {
+            cout << "Invalid choice! Try again." << endl;
+        }
+    }
+
+    return 0;
+}
