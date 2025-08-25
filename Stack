@@ -1,0 +1,78 @@
+#include <iostream>
+#include "linkedlist.h"   // Include your linked list header
+using namespace std;
+
+// Top of stack pointer
+Node* topNode = NULL;
+
+// Function to push element into stack
+void pushElement(int value) {
+    Node* newNode = new Node;    // Create new node
+    newNode->data = value;       // Store the given value
+    newNode->next = topNode;     // Link new node to the current top
+    topNode = newNode;           // Update top to new node
+    cout << value << " pushed into stack." << endl;
+}
+
+// Function to pop element from stack
+void popElement() {
+    if (topNode == NULL) {   // If stack is empty
+        cout << "Stack Underflow! No elements to pop." << endl;
+    } else {
+        cout << "Popping element: " << topNode->data << endl;
+        Node* temp = topNode;       // Temporary pointer to top
+        topNode = topNode->next;    // Move top to next element
+        delete temp;                // Free memory of old top
+    }
+}
+
+// Function to display all elements in stack
+void displayStack() {
+    if (topNode == NULL) {
+        cout << "Stack is empty." << endl;
+    } else {
+        cout << "Stack elements: ";
+        Node* current = topNode;
+        while (current != NULL) {
+            cout << current->data << " ";   // Print each element
+            current = current->next;
+        }
+        cout << endl;
+    }
+}
+
+// Main program
+int main() {
+    int choice, value;
+
+    while (true) {
+        cout << "\n--- Stack Menu ---" << endl;
+        cout << "1. Push" << endl;
+        cout << "2. Pop" << endl;
+        cout << "3. Display" << endl;
+        cout << "4. Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {  // Push
+            cout << "Enter value to push: ";
+            cin >> value;
+            pushElement(value);
+        } 
+        else if (choice == 2) {  // Pop
+            popElement();
+        } 
+        else if (choice == 3) {  // Display
+            displayStack();
+        } 
+        else if (choice == 4) {  // Exit
+            cout << "Exiting program." << endl;
+            break;
+        } 
+        else {
+            cout << "Invalid choice! Please try again." << endl;
+        }
+    }
+
+    return 0;
+}
